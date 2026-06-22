@@ -71,14 +71,14 @@ function ContactSection() {
 
           {/* CTA */}
           <motion.a
-            whileHover={{ x: -2, y: -2, boxShadow: '6px 7px 0 #1a1a2e' }}
-            whileTap={{ x: 1, y: 1, boxShadow: '2px 3px 0 #1a1a2e' }}
+            whileHover={{ x: -2, y: -2, boxShadow: '6px 7px 0 var(--shadow)' }}
+            whileTap={{ x: 1, y: 1, boxShadow: '2px 3px 0 var(--shadow)' }}
             href="mailto:mzmo@uwaterloo.ca"
             className="font-caveat text-xl font-bold inline-block px-10 py-4 rounded-md mb-10"
             style={{
               backgroundColor: '#4a90d9',
               color: '#ffffff',
-              boxShadow: '4px 5px 0 #1a1a2e'
+              boxShadow: '4px 5px 0 var(--shadow)'
             }}
           >
             Contact Me →

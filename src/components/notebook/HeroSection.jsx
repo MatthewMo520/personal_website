@@ -188,14 +188,14 @@ function HeroSection() {
         >
           {/* Primary */}
           <motion.button
-            whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 #1a1a2e' }}
-            whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 #1a1a2e' }}
+            whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 var(--shadow)' }}
+            whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 var(--shadow)' }}
             onClick={() => handleScroll('projects')}
             className="font-caveat text-lg font-bold px-8 py-3 rounded-md"
             style={{
               backgroundColor: '#4a90d9',
               color: '#ffffff',
-              boxShadow: '3px 4px 0 #1a1a2e',
+              boxShadow: '3px 4px 0 var(--shadow)',
               minWidth: '170px'
             }}
           >
@@ -204,17 +204,17 @@ function HeroSection() {
 
           {/* Resume */}
           <motion.a
-            whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 #1a1a2e' }}
-            whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 #1a1a2e' }}
+            whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 var(--shadow)' }}
+            whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 var(--shadow)' }}
             href="/Resume_Matthew_Mo_Fall26.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="font-caveat text-lg font-bold px-8 py-3 rounded-md transition-all duration-200"
             style={{
-              border: '2px solid #1a1a2e',
+              border: '2px solid var(--ink)',
               color: 'var(--ink)',
               backgroundColor: 'transparent',
-              boxShadow: '3px 4px 0 #1a1a2e',
+              boxShadow: '3px 4px 0 var(--shadow)',
               minWidth: '170px',
               textAlign: 'center'
             }}
@@ -230,17 +230,17 @@ function HeroSection() {
 
           {/* GitHub */}
           <motion.a
-            whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 #1a1a2e' }}
-            whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 #1a1a2e' }}
+            whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 var(--shadow)' }}
+            whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 var(--shadow)' }}
             href="https://github.com/MatthewMo520"
             target="_blank"
             rel="noopener noreferrer"
             className="font-caveat text-lg font-bold px-8 py-3 rounded-md transition-all duration-200 flex items-center gap-2 justify-center"
             style={{
-              border: '2px solid #1a1a2e',
+              border: '2px solid var(--ink)',
               color: 'var(--ink)',
               backgroundColor: 'transparent',
-              boxShadow: '3px 4px 0 #1a1a2e',
+              boxShadow: '3px 4px 0 var(--shadow)',
               minWidth: '170px',
               textAlign: 'center'
             }}

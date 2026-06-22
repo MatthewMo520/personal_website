@@ -169,15 +169,15 @@ function ProjectsSection() {
           className="text-center mt-12"
         >
           <motion.button
-            whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 #1a1a2e' }}
-            whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 #1a1a2e' }}
+            whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 var(--shadow)' }}
+            whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 var(--shadow)' }}
             onClick={() => setShowAll(!showAll)}
             className="font-caveat text-lg font-bold px-8 py-3 rounded-md transition-all duration-200"
             style={{
-              border: '2px solid #1a1a2e',
+              border: '2px solid var(--ink)',
               color: 'var(--ink)',
               backgroundColor: 'transparent',
-              boxShadow: '3px 4px 0 #1a1a2e'
+              boxShadow: '3px 4px 0 var(--shadow)'
             }}
           >
             {showAll ? '← Show Less' : 'View All Projects →'}

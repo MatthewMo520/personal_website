@@ -91,15 +91,15 @@ function NotebookNav() {
             style={{
               backgroundColor: '#4a90d9',
               color: '#ffffff',
-              boxShadow: '2px 3px 0 var(--ink)'
+              boxShadow: '2px 3px 0 var(--shadow)'
             }}
             onMouseEnter={e => {
               e.currentTarget.style.transform = 'translate(-1px, -1px)'
-              e.currentTarget.style.boxShadow = '3px 4px 0 #1a1a2e'
+              e.currentTarget.style.boxShadow = '3px 4px 0 var(--shadow)'
             }}
             onMouseLeave={e => {
               e.currentTarget.style.transform = 'translate(0, 0)'
-              e.currentTarget.style.boxShadow = '2px 3px 0 #1a1a2e'
+              e.currentTarget.style.boxShadow = '2px 3px 0 var(--shadow)'
             }}
           >
             Get in Touch →

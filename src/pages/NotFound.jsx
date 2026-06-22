@@ -41,7 +41,7 @@ function NotFound() {
             <Link
               to="/"
               className="inline-block font-caveat text-lg font-bold px-8 py-3 rounded-md"
-              style={{ backgroundColor: '#4a90d9', color: '#ffffff', boxShadow: '3px 4px 0 #1a1a2e', minWidth: '180px' }}
+              style={{ backgroundColor: '#4a90d9', color: '#ffffff', boxShadow: '3px 4px 0 var(--shadow)', minWidth: '180px' }}
             >
               ← Back to Home
             </Link>
@@ -52,10 +52,10 @@ function NotFound() {
               to="/#projects"
               className="inline-block font-caveat text-lg font-bold px-8 py-3 rounded-md"
               style={{
-                border: '2px solid #1a1a2e',
+                border: '2px solid var(--ink)',
                 color: 'var(--ink)',
                 backgroundColor: 'transparent',
-                boxShadow: '3px 4px 0 #1a1a2e',
+                boxShadow: '3px 4px 0 var(--shadow)',
                 minWidth: '180px',
                 textAlign: 'center',
               }}

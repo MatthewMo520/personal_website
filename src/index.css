@@ -30,6 +30,7 @@
   --line: #a8c4e0;    /* dashed borders / hairlines */
   --nav-bg: rgba(250, 250, 247, 0.92);
   --footer-bg: rgba(240, 237, 230, 0.4);
+  --shadow: #1a1a2e; /* hard offset shadow under buttons */
 }
 
 /* Night theme (chalkboard) */
@@ -41,6 +42,7 @@
   --line: #5b6d6a;
   --nav-bg: rgba(28, 36, 39, 0.92);
   --footer-bg: rgba(28, 36, 39, 0.55);
+  --shadow: #0c1113; /* darker than the board so depth still reads */
 }
 
 @media (max-width: 640px) {
