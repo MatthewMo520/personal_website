@@ -96,6 +96,39 @@ const projects = [
     link: "https://github.com/MatthewMo520/TaskFlow",
     liveLink: "https://taskflow.matthew-mo.com/",
     category: "Web Development"
+  },
+  // TODO: drop a screenshot in /public/images and set the exact repo URL for the three below
+  {
+    title: "Personal Finance Platform",
+    description: "Full-stack finance app with real bank linking via Plaid, mandatory TOTP 2FA, and an animated React spending dashboard. A Random Forest classifier auto-categorizes transactions on every sync.",
+    detailedDescription: "Engineered a personal finance platform with real bank linking via the Plaid API, mandatory TOTP 2FA, and token auto-refresh, plus a React dashboard with animated spending charts, deployed on Railway with Docker. Trained a Random Forest transaction classifier on 20,000+ labeled records using TF-IDF feature extraction and Isolation Forest anomaly detection; integrated the ML pipeline into a FastAPI + PostgreSQL backend with auto-inference on new bank syncs.",
+    tech: ["React", "FastAPI", "PostgreSQL", "Plaid API", "scikit-learn", "Docker"],
+    image: "/images/personal-finance.png",
+    link: "https://github.com/MatthewMo520",
+    category: "Full-Stack / ML",
+    impact: "Random Forest classifier on 20,000+ transactions",
+    featured: true
+  },
+  {
+    title: "Financial 10-K Q&A — RAG",
+    description: "Dynamic RAG pipeline over live SEC 10-K filings using LLM ticker extraction, FAISS vector search, and Llama 3 (Groq). Persistent caching cut repeat query latency from 30s to under 2s.",
+    detailedDescription: "Built a dynamic RAG pipeline over live SEC 10-K filings using LLM-based ticker extraction, FAISS vector search, and Llama 3 (Groq); chunked filings into ~1,000 embeddings per company using sentence-transformers; implemented a persistent cache with automatic invalidation, reducing repeated query latency from 30s to under 2s across 6 companies; deployed via Dockerized FastAPI + Streamlit.",
+    tech: ["LangChain", "FAISS", "Groq", "FastAPI", "Streamlit", "Docker"],
+    image: "/images/financial-rag.png",
+    link: "https://github.com/MatthewMo520",
+    category: "Machine Learning",
+    impact: "Query latency 30s → under 2s",
+    featured: true
+  },
+  {
+    title: "FinBERT Financial Sentiment",
+    description: "Fine-tuned FinBERT on 9,500+ financial news sentences for 3-class sentiment, hitting 89% accuracy and 86% macro F1, deployed as a Dockerized FastAPI endpoint with confidence scoring.",
+    detailedDescription: "Fine-tuned FinBERT on 9,500+ financial news sentences for 3-class sentiment classification, achieving 89% accuracy and 86% macro F1; deployed via a Dockerized FastAPI endpoint with confidence scoring.",
+    tech: ["Python", "PyTorch", "HuggingFace", "FastAPI", "Docker"],
+    image: "/images/finbert.png",
+    link: "https://github.com/MatthewMo520",
+    category: "Machine Learning",
+    impact: "89% accuracy · 86% macro F1"
   }
 ]
 

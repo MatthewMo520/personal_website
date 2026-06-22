@@ -19,6 +19,16 @@ const techColors = {
   'YOLOv8': '#f5c842',
   'Tailwind CSS': '#4a90d9',
   'SQLAlchemy': '#f0a86f',
+  'scikit-learn': '#f0a86f',
+  'FastAPI': '#6bc47a',
+  'PostgreSQL': '#4a90d9',
+  'Plaid API': '#f0a86f',
+  'Docker': '#4a90d9',
+  'LangChain': '#6bc47a',
+  'FAISS': '#f5c842',
+  'Groq': '#f09696',
+  'PyTorch': '#f0a86f',
+  'HuggingFace': '#f5c842',
 }
 
 const rotations = [-1.5, 0, 1.5, -1, 1]
@@ -57,6 +67,7 @@ function TechBadge({ tech }) {
 
 function ProjectCard({ project, index }) {
   const [flipped, setFlipped] = useState(false)
+  const [imgError, setImgError] = useState(false)
   const rotation = rotations[index % rotations.length]
   const tape = tapeVariants[index % tapeVariants.length]
 
@@ -102,8 +113,22 @@ function ProjectCard({ project, index }) {
                 transform: 'rotate(-1deg)',
               }}
             >
-              <div className="overflow-hidden" style={{ borderRadius: '2px', background: '#f0ede6' }}>
-                <img src={project.image} alt={project.title} loading="lazy" className="w-full h-40 object-cover" style={{ display: 'block' }} />
+              <div className="overflow-hidden flex items-center justify-center" style={{ borderRadius: '2px', background: '#f0ede6', height: '160px' }}>
+                {imgError ? (
+                  <span className="font-caveat font-bold text-center px-3" style={{ color: '#9aa5b1', fontSize: '18px', lineHeight: 1.2 }}>
+                    {project.title}
+                    <span style={{ display: 'block', fontSize: '13px', fontWeight: 400, marginTop: '4px' }}>screenshot coming soon ✎</span>
+                  </span>
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    onError={() => setImgError(true)}
+                    className="w-full h-40 object-cover"
+                    style={{ display: 'block' }}
+                  />
+                )}
               </div>
               <p className="font-caveat font-bold text-center mt-2" style={{ fontSize: '15px', color: 'var(--body)', lineHeight: 1 }}>
                 {project.category}
