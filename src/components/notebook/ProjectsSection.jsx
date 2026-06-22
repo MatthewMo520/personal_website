@@ -6,6 +6,65 @@ import PageMarker from './PageMarker'
 import Annotation from './Annotation'
 
 const projects = [
+  // ---- Résumé projects first ----
+  // TODO: drop screenshots in /public/images and set the exact repo URLs for the placeholder-image projects below
+  {
+    title: "Personal Finance Platform",
+    description: "Full-stack finance app with real bank linking via Plaid, mandatory TOTP 2FA, and an animated React spending dashboard. A Random Forest classifier auto-categorizes transactions on every sync.",
+    detailedDescription: "Engineered a personal finance platform with real bank linking via the Plaid API, mandatory TOTP 2FA, and token auto-refresh, plus a React dashboard with animated spending charts, deployed on Railway with Docker. Trained a Random Forest transaction classifier on 20,000+ labeled records using TF-IDF feature extraction and Isolation Forest anomaly detection; integrated the ML pipeline into a FastAPI + PostgreSQL backend with auto-inference on new bank syncs.",
+    tech: ["React", "FastAPI", "PostgreSQL", "Plaid API", "scikit-learn", "Docker"],
+    image: "/images/personal-finance.png",
+    link: "https://github.com/MatthewMo520",
+    category: "Full-Stack / ML",
+    impact: "Random Forest classifier on 20,000+ transactions",
+    featured: true
+  },
+  {
+    title: "LinkedIt",
+    description: "Winner of Geesehacks 2024 Best Beginner Hack. Streamlines finding and contacting LinkedIn sponsors by automating profile searches and email extraction.",
+    detailedDescription: "Award-winning web application that revolutionizes the hackathon sponsorship outreach process. LinkedIt automates the time-consuming task of finding and contacting potential sponsors on LinkedIn by intelligently scraping profiles and extracting contact information.",
+    tech: ["React", "Flask", "Selenium", "Tailwind CSS"],
+    image: "/images/LinkedIt.png",
+    link: "https://github.com/MatthewMo520/LinkedIt",
+    devpost: "https://devpost.com/software/linkedit",
+    category: "Web Development",
+    impact: "Winner of GeeseHacks 2024 Best Beginner Hack",
+    teamSize: "Team of 4",
+    duration: "24 hours",
+    completionDate: "November 2024",
+    features: [
+      "Automated LinkedIn profile search and scraping",
+      "Email extraction and validation",
+      "Modern, responsive React interface",
+      "Flask backend for web scraping orchestration",
+    ],
+    challenges: "Handling LinkedIn's dynamic content loading and implementing robust error handling for web scraping operations.",
+    learnings: "Mastered web scraping techniques, Selenium automation, and learned the importance of user-friendly interfaces for technical tools.",
+    featured: true
+  },
+  {
+    title: "Financial 10-K Q&A — RAG",
+    description: "Dynamic RAG pipeline over live SEC 10-K filings using LLM ticker extraction, FAISS vector search, and Llama 3 (Groq). Persistent caching cut repeat query latency from 30s to under 2s.",
+    detailedDescription: "Built a dynamic RAG pipeline over live SEC 10-K filings using LLM-based ticker extraction, FAISS vector search, and Llama 3 (Groq); chunked filings into ~1,000 embeddings per company using sentence-transformers; implemented a persistent cache with automatic invalidation, reducing repeated query latency from 30s to under 2s across 6 companies; deployed via Dockerized FastAPI + Streamlit.",
+    tech: ["LangChain", "FAISS", "Groq", "FastAPI", "Streamlit", "Docker"],
+    image: "/images/financial-rag.png",
+    link: "https://github.com/MatthewMo520",
+    category: "Machine Learning",
+    impact: "Query latency 30s → under 2s",
+    featured: true
+  },
+  {
+    title: "FinBERT Financial Sentiment",
+    description: "Fine-tuned FinBERT on 9,500+ financial news sentences for 3-class sentiment, hitting 89% accuracy and 86% macro F1, deployed as a Dockerized FastAPI endpoint with confidence scoring.",
+    detailedDescription: "Fine-tuned FinBERT on 9,500+ financial news sentences for 3-class sentiment classification, achieving 89% accuracy and 86% macro F1; deployed via a Dockerized FastAPI endpoint with confidence scoring.",
+    tech: ["Python", "PyTorch", "HuggingFace", "FastAPI", "Docker"],
+    image: "/images/finbert.png",
+    link: "https://github.com/MatthewMo520",
+    category: "Machine Learning",
+    impact: "89% accuracy · 86% macro F1",
+    featured: true
+  },
+  // ---- Other projects ----
   {
     title: "Movie Sentiment Analysis",
     description: "NLP project analyzing 50,000 IMDB movie reviews to predict positive or negative sentiment. Achieved 88.74% accuracy using Logistic Regression with TF-IDF vectorization, processing and extracting 5,000 key features from review text.",
@@ -57,29 +116,6 @@ const projects = [
     featured: true
   },
   {
-    title: "LinkedIt",
-    description: "Winner of Geesehacks 2024 Best Beginner Hack. Streamlines finding and contacting LinkedIn sponsors by automating profile searches and email extraction.",
-    detailedDescription: "Award-winning web application that revolutionizes the hackathon sponsorship outreach process. LinkedIt automates the time-consuming task of finding and contacting potential sponsors on LinkedIn by intelligently scraping profiles and extracting contact information.",
-    tech: ["React", "Flask", "Selenium", "Tailwind CSS"],
-    image: "/images/LinkedIt.png",
-    link: "https://github.com/MatthewMo520/LinkedIt",
-    devpost: "https://devpost.com/software/linkedit",
-    category: "Web Development",
-    impact: "Winner of GeeseHacks 2024 Best Beginner Hack",
-    teamSize: "Team of 4",
-    duration: "24 hours",
-    completionDate: "November 2024",
-    features: [
-      "Automated LinkedIn profile search and scraping",
-      "Email extraction and validation",
-      "Modern, responsive React interface",
-      "Flask backend for web scraping orchestration",
-    ],
-    challenges: "Handling LinkedIn's dynamic content loading and implementing robust error handling for web scraping operations.",
-    learnings: "Mastered web scraping techniques, Selenium automation, and learned the importance of user-friendly interfaces for technical tools.",
-    featured: true
-  },
-  {
     title: "AgeWell",
     description: "Integrated suite of tools designed to improve day-to-day safety and independence for people living with Alzheimer's disease while giving caregivers actionable, real-time information.",
     tech: ["React", "Express", "YOLOv8", "MongoDB"],
@@ -96,39 +132,6 @@ const projects = [
     link: "https://github.com/MatthewMo520/TaskFlow",
     liveLink: "https://taskflow.matthew-mo.com/",
     category: "Web Development"
-  },
-  // TODO: drop a screenshot in /public/images and set the exact repo URL for the three below
-  {
-    title: "Personal Finance Platform",
-    description: "Full-stack finance app with real bank linking via Plaid, mandatory TOTP 2FA, and an animated React spending dashboard. A Random Forest classifier auto-categorizes transactions on every sync.",
-    detailedDescription: "Engineered a personal finance platform with real bank linking via the Plaid API, mandatory TOTP 2FA, and token auto-refresh, plus a React dashboard with animated spending charts, deployed on Railway with Docker. Trained a Random Forest transaction classifier on 20,000+ labeled records using TF-IDF feature extraction and Isolation Forest anomaly detection; integrated the ML pipeline into a FastAPI + PostgreSQL backend with auto-inference on new bank syncs.",
-    tech: ["React", "FastAPI", "PostgreSQL", "Plaid API", "scikit-learn", "Docker"],
-    image: "/images/personal-finance.png",
-    link: "https://github.com/MatthewMo520",
-    category: "Full-Stack / ML",
-    impact: "Random Forest classifier on 20,000+ transactions",
-    featured: true
-  },
-  {
-    title: "Financial 10-K Q&A — RAG",
-    description: "Dynamic RAG pipeline over live SEC 10-K filings using LLM ticker extraction, FAISS vector search, and Llama 3 (Groq). Persistent caching cut repeat query latency from 30s to under 2s.",
-    detailedDescription: "Built a dynamic RAG pipeline over live SEC 10-K filings using LLM-based ticker extraction, FAISS vector search, and Llama 3 (Groq); chunked filings into ~1,000 embeddings per company using sentence-transformers; implemented a persistent cache with automatic invalidation, reducing repeated query latency from 30s to under 2s across 6 companies; deployed via Dockerized FastAPI + Streamlit.",
-    tech: ["LangChain", "FAISS", "Groq", "FastAPI", "Streamlit", "Docker"],
-    image: "/images/financial-rag.png",
-    link: "https://github.com/MatthewMo520",
-    category: "Machine Learning",
-    impact: "Query latency 30s → under 2s",
-    featured: true
-  },
-  {
-    title: "FinBERT Financial Sentiment",
-    description: "Fine-tuned FinBERT on 9,500+ financial news sentences for 3-class sentiment, hitting 89% accuracy and 86% macro F1, deployed as a Dockerized FastAPI endpoint with confidence scoring.",
-    detailedDescription: "Fine-tuned FinBERT on 9,500+ financial news sentences for 3-class sentiment classification, achieving 89% accuracy and 86% macro F1; deployed via a Dockerized FastAPI endpoint with confidence scoring.",
-    tech: ["Python", "PyTorch", "HuggingFace", "FastAPI", "Docker"],
-    image: "/images/finbert.png",
-    link: "https://github.com/MatthewMo520",
-    category: "Machine Learning",
-    impact: "89% accuracy · 86% macro F1"
   }
 ]
 
