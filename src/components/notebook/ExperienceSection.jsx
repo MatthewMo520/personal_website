@@ -231,7 +231,11 @@ function ExperienceSection() {
   const markerOpacity = useTransform(progress, [0, 0.04, 0.96, 1], [0, 1, 1, 0])
 
   return (
-    <section id="experience" className="py-20 relative overflow-hidden" style={{ paddingLeft: 'var(--gutter)' }}>
+    <section
+      id="experience"
+      className="py-20 relative overflow-hidden"
+      style={{ paddingLeft: 'var(--gutter)', backgroundColor: 'rgba(74,144,217,0.04)' }}
+    >
       <PageMarker number={2} label="experience" color="#4a90d9" />
       {/* Decorative doodles */}
       <div className="absolute pointer-events-none" style={{ top: '6%', right: '5%' }}>

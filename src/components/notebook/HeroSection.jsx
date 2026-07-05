@@ -50,61 +50,42 @@ function HeroSection() {
       className="relative min-h-screen flex items-center justify-center overflow-hidden"
       style={{ paddingLeft: 'var(--gutter)' }} // account for spiral binding
     >
-      {/* Decorative doodles */}
+      {/* Decorative doodles — each gets "sketched onto the page" one by one
+          after the name lands, scattered across the hero like quick pencil work */}
       <motion.div
         className="absolute inset-0 pointer-events-none overflow-hidden hide-mobile"
         style={{ y: doodleY, opacity: doodleOpacity }}
       >
-        {/* Top left */}
-        <div className="absolute" style={{ top: '10%', left: '6%' }}>
-          <Atom />
-        </div>
-        {/* Top right */}
-        <div className="absolute" style={{ top: '8%', right: '4%' }}>
-          <Rocket />
-        </div>
-        {/* Left mid */}
-        <div className="absolute" style={{ top: '38%', left: '3%' }}>
-          <BarChart />
-        </div>
-        {/* Right mid */}
-        <div className="absolute" style={{ top: '42%', right: '6%' }}>
-          <ScatterPlot />
-        </div>
-        {/* Bottom left */}
-        <div className="absolute" style={{ bottom: '12%', left: '8%' }}>
-          <Cloud />
-        </div>
-        {/* Near title */}
-        <div className="absolute" style={{ top: '30%', right: '16%' }}>
-          <Lightbulb />
-        </div>
-
-        {/* Personal hobby doodles */}
-        <div className="absolute" style={{ top: '22%', left: '13%' }}>
-          <Shuttlecock />
-        </div>
-        <div className="absolute" style={{ top: '60%', right: '9%' }}>
-          <Volleyball />
-        </div>
-        <div className="absolute" style={{ bottom: '20%', right: '20%' }}>
-          <Frisbee />
-        </div>
-        <div className="absolute" style={{ bottom: '14%', left: '16%' }}>
-          <Coffee />
-        </div>
-        <div className="absolute" style={{ top: '46%', left: '8%' }}>
-          <Boba />
-        </div>
-        <div className="absolute" style={{ top: '14%', right: '22%' }}>
-          <Goggles />
-        </div>
-        {/* Stars scattered */}
-        <Star style={{ position: 'absolute', top: '20%', left: '22%' }} size={18} />
-        <Star style={{ position: 'absolute', top: '15%', right: '28%' }} size={14} color="#f0a86f" />
-        <Star style={{ position: 'absolute', bottom: '25%', right: '14%' }} size={22} />
-        <Star style={{ position: 'absolute', bottom: '18%', left: '28%' }} size={16} color="#4a90d9" />
-        <Star style={{ position: 'absolute', top: '52%', left: '14%' }} size={12} color="#f0a86f" />
+        {[
+          { at: { top: '10%', left: '6%' }, delay: 1.0, el: <Atom /> },
+          { at: { top: '8%', right: '4%' }, delay: 1.25, el: <Rocket /> },
+          { at: { top: '38%', left: '3%' }, delay: 1.45, el: <BarChart /> },
+          { at: { top: '42%', right: '6%' }, delay: 1.1, el: <ScatterPlot /> },
+          { at: { bottom: '12%', left: '8%' }, delay: 1.6, el: <Cloud /> },
+          { at: { top: '30%', right: '16%' }, delay: 0.95, el: <Lightbulb /> },
+          { at: { top: '22%', left: '13%' }, delay: 1.35, el: <Shuttlecock /> },
+          { at: { top: '60%', right: '9%' }, delay: 1.5, el: <Volleyball /> },
+          { at: { bottom: '20%', right: '20%' }, delay: 1.2, el: <Frisbee /> },
+          { at: { bottom: '14%', left: '16%' }, delay: 1.4, el: <Coffee /> },
+          { at: { top: '46%', left: '8%' }, delay: 1.7, el: <Boba /> },
+          { at: { top: '14%', right: '22%' }, delay: 1.55, el: <Goggles /> },
+          { at: { top: '20%', left: '22%' }, delay: 1.15, el: <Star size={18} /> },
+          { at: { top: '15%', right: '28%' }, delay: 1.65, el: <Star size={14} color="#f0a86f" /> },
+          { at: { bottom: '25%', right: '14%' }, delay: 1.3, el: <Star size={22} /> },
+          { at: { bottom: '18%', left: '28%' }, delay: 1.75, el: <Star size={16} color="#4a90d9" /> },
+          { at: { top: '52%', left: '14%' }, delay: 1.05, el: <Star size={12} color="#f0a86f" /> },
+        ].map(({ at, delay, el }, i) => (
+          <motion.div
+            key={i}
+            className="absolute"
+            style={at}
+            initial={{ opacity: 0, scale: 0.4, rotate: -12 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ delay, type: 'spring', stiffness: 220, damping: 13 }}
+          >
+            {el}
+          </motion.div>
+        ))}
       </motion.div>
 
       {/* Hero content */}
@@ -171,7 +152,7 @@ function HeroSection() {
             letterSpacing: '0.01em'
           }}
         >
-          ★ I&apos;m a{' '}
+          I&apos;m a{' '}
           <PencilWriter
             color="#4a90d9"
             words={[
@@ -275,17 +256,17 @@ function HeroSection() {
           </Magnetic>
         </motion.div>
 
-        {/* Scroll cue */}
-        <motion.div
-          variants={item}
-          className="mt-14 flex justify-center"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <div className="flex flex-col items-center gap-1" style={{ color: 'var(--body)' }}>
-            <span className="font-caveat text-sm">scroll down</span>
-            <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+        {/* Scroll cue — hand-drawn arrow that sketches itself in, then bobs (CSS) */}
+        <motion.div variants={item} className="mt-14 flex justify-center">
+          <div className="flex flex-col items-center gap-1 doodle-bob" style={{ color: 'var(--body)' }}>
+            <span className="font-caveat text-base font-semibold">scroll</span>
+            <svg width="22" height="34" viewBox="0 0 24 40" fill="none" stroke="#4a90d9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <motion.path
+                d="M13 2 C 10 10, 15 18, 11 28 M5 22 L11 32 L18 21"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ delay: 1.9, duration: 0.7, ease: 'easeInOut' }}
+              />
             </svg>
           </div>
         </motion.div>

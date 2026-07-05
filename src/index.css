@@ -74,6 +74,21 @@ body {
   color: #1a1a2e;
 }
 
+/* Selecting text highlights it — like running a highlighter over the page */
+::selection {
+  background: rgba(245, 200, 66, 0.45);
+}
+[data-theme='chalk'] ::selection {
+  background: rgba(245, 200, 66, 0.3);
+}
+
+/* Keyboard focus ring in the notebook's hand-drawn language */
+:focus-visible {
+  outline: 2px dashed #4a90d9;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 /* Custom scrollbar - notebook style */
 ::-webkit-scrollbar {
   width: 8px;
@@ -309,6 +324,7 @@ body {
 .doodle-drift { animation: drift 8s ease-in-out infinite; }
 .doodle-nudge { animation: nudge 2.5s ease-in-out infinite; }
 .doodle-dart { animation: dart 6s ease-in-out infinite; }
+.doodle-bob { animation: bounce 1.8s ease-in-out infinite; }
 
 @keyframes floatSlow {
   0%, 100% { transform: translateY(0) rotate(0deg); }
