@@ -22,9 +22,13 @@ function HeroSection() {
   const scribbleControls = useAnimation()
 
   // Parallax: doodles drift up and fade slightly as you scroll past the hero.
+  // The content rises slower than the doodles for a sense of depth. All
+  // transform/opacity-only — no layout work per scroll frame.
   const { scrollY } = useScroll()
   const doodleY = useTransform(scrollY, [0, 700], [0, -130])
   const doodleOpacity = useTransform(scrollY, [0, 500], [1, 0.3])
+  const contentY = useTransform(scrollY, [0, 600], [0, -70])
+  const contentOpacity = useTransform(scrollY, [0, 450], [1, 0.15])
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -106,6 +110,7 @@ function HeroSection() {
         variants={container}
         initial="hidden"
         animate="show"
+        style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 text-center max-w-3xl mx-auto px-6 py-16"
       >
         {/* Small label */}

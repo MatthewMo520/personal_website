@@ -15,8 +15,9 @@ function InkCursor() {
 
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
-    let raf
+    let raf = null
     let last = null
+    let idleFrames = 0
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -27,6 +28,22 @@ function InkCursor() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
     resize()
+
+    // Gradually erase the stroke so it trails and fades. The loop parks itself
+    // once the trail has fully faded so an idle mouse costs nothing per frame.
+    const fade = () => {
+      ctx.globalCompositeOperation = 'destination-out'
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.09)'
+      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight)
+      ctx.globalCompositeOperation = 'source-over'
+      idleFrames++
+      if (idleFrames > 90) { // ~1.5s after the last stroke: trail is invisible
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
+        raf = null
+        return
+      }
+      raf = requestAnimationFrame(fade)
+    }
 
     const onMove = (e) => {
       const p = { x: e.clientX, y: e.clientY }
@@ -41,24 +58,16 @@ function InkCursor() {
         ctx.stroke()
       }
       last = p
+      idleFrames = 0
+      if (raf === null) raf = requestAnimationFrame(fade)
     }
     const onLeave = () => { last = null }
-
-    // Gradually erase the stroke so it trails and fades.
-    const fade = () => {
-      ctx.globalCompositeOperation = 'destination-out'
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.09)'
-      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight)
-      ctx.globalCompositeOperation = 'source-over'
-      raf = requestAnimationFrame(fade)
-    }
-    raf = requestAnimationFrame(fade)
 
     window.addEventListener('mousemove', onMove)
     window.addEventListener('mouseout', onLeave)
     window.addEventListener('resize', resize)
     return () => {
-      cancelAnimationFrame(raf)
+      if (raf !== null) cancelAnimationFrame(raf)
       window.removeEventListener('mousemove', onMove)
       window.removeEventListener('mouseout', onLeave)
       window.removeEventListener('resize', resize)

@@ -131,8 +131,15 @@ function ExperienceCard({ exp }) {
           borderLeft: `5px solid ${exp.color}`,
         }}
       >
-        {/* Tape */}
-        <div className="tape-strip" style={{ left: '24%', transform: 'translateX(-50%) rotate(-2deg)' }} />
+        {/* Tape — presses down onto the card just after it lands */}
+        <motion.div
+          className="tape-strip"
+          variants={{
+            hidden: { opacity: 0, y: -16, scale: 1.3, rotate: -2 },
+            show: { opacity: 1, y: 0, scale: 1, rotate: -2, transition: { type: 'spring', stiffness: 480, damping: 20 } },
+          }}
+          style={{ left: '24%', x: '-50%' }}
+        />
 
         {/* Connector notch pointing back at the timeline */}
         <span
@@ -282,7 +289,7 @@ function ExperienceSection() {
               bottom: '16px',
               width: '3px',
               borderRadius: '3px',
-              background: 'linear-gradient(#4a90d9, #6bc47a, #f0a86f)',
+              background: '#4a90d9',
               transformOrigin: 'top',
               scaleY: progress,
             }}

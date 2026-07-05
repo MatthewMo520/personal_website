@@ -25,9 +25,10 @@ function FlyingPaperPlane() {
   const smooth = useSpring(scrollYProgress, { stiffness: 55, damping: 18, restDelta: 0.0001 })
 
   // Vertical travel down the right margin as the page scrolls.
-  const top = useTransform(smooth, [0, 1], ['13vh', '85vh'])
+  // Transform-only (y / clip-path), never top/height — those force layout every frame.
+  const y = useTransform(smooth, [0, 1], ['0vh', '72vh'])
   // The dashed contrail "draws" itself behind the plane as it descends.
-  const trailHeight = useTransform(smooth, [0, 1], ['0vh', '72vh'])
+  const trailClip = useTransform(smooth, (v) => `inset(0 0 ${(1 - v) * 100}% 0)`)
   // Gentle horizontal sway so it reads as flight, not an elevator.
   const x = useTransform(smooth, [0, 0.25, 0.5, 0.75, 1], [0, -18, 14, -10, 0])
 
@@ -48,7 +49,8 @@ function FlyingPaperPlane() {
           right: 'max(40px, calc(3vw + 21px))',
           top: '13vh',
           width: '2px',
-          height: trailHeight,
+          height: '72vh',
+          clipPath: trailClip,
           zIndex: 29,
           pointerEvents: 'none',
           background:
@@ -61,11 +63,12 @@ function FlyingPaperPlane() {
         style={{
           position: 'fixed',
           right: 'max(18px, 3vw)',
-          top,
+          top: '13vh',
+          y,
           x,
           zIndex: 30,
           pointerEvents: 'none',
-          willChange: 'transform, top',
+          willChange: 'transform',
         }}
       >
         <motion.div style={{ rotate: bank }}>

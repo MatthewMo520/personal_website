@@ -48,7 +48,7 @@ function NotebookNav() {
       className="fixed top-0 left-0 right-0 z-40"
       style={{
         backgroundColor: 'var(--nav-bg)',
-        backdropFilter: 'blur(12px)',
+        backdropFilter: 'blur(8px)', // lighter blur — backdrop-filter re-blurs on every scroll frame
         borderBottom: '1px solid rgba(74, 144, 217, 0.15)',
         paddingLeft: 'var(--gutter)' // offset for spiral binding
       }}

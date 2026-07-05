@@ -49,7 +49,8 @@ const faceBase = {
   background: 'var(--card)',
   border: '2px dashed var(--line)',
   borderRadius: '6px',
-  overflow: 'hidden',
+  // no overflow:hidden — it clips the tape strip that overhangs the top edge;
+  // the photo and the scrollable back description contain themselves
 }
 
 function TechBadge({ tech }) {
@@ -67,6 +68,7 @@ function TechBadge({ tech }) {
 
 function ProjectCard({ project, index }) {
   const [flipped, setFlipped] = useState(false)
+  const [hovered, setHovered] = useState(false)
   const [imgError, setImgError] = useState(false)
   const rotation = rotations[index % rotations.length]
   const tape = tapeVariants[index % tapeVariants.length]
@@ -77,8 +79,9 @@ function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.55, delay: index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-      whileHover="hover"
-      variants={{ hover: { y: -8, transition: { duration: 0.25 } } }}
+      whileHover={{ y: -8, transition: { duration: 0.25 } }}
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
       onClick={() => setFlipped((f) => !f)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -100,11 +103,17 @@ function ProjectCard({ project, index }) {
       >
         {/* ---------- FRONT ---------- */}
         <div style={{ ...faceBase, paddingTop: '20px' }}>
+          {/* Tape presses down after the card lands; peels up slightly on hover.
+              Explicit animate (not variants): the flip wrapper's own `animate`
+              blocks variant propagation from the card root. */}
           <motion.div
             className="tape-strip"
+            initial={{ opacity: 0, scale: 1.3 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: '-60px' }}
+            animate={{ y: hovered ? -3 : 0, rotate: hovered ? tape.rotate - 4 : tape.rotate }}
+            transition={{ type: 'spring', stiffness: 480, damping: 20, delay: index * 0.1 + 0.4 }}
             style={{ left: tape.left, x: '-50%' }}
-            initial={{ rotate: tape.rotate, y: 0 }}
-            variants={{ hover: { y: -3, rotate: tape.rotate - 4 } }}
           />
 
           {/* Polaroid photo */}
@@ -133,10 +142,10 @@ function ProjectCard({ project, index }) {
                     onError={() => setImgError(true)}
                     className="w-full h-40 object-cover"
                     style={{ display: 'block' }}
-                    initial={{ filter: 'grayscale(1) blur(6px)', opacity: 0.4 }}
-                    whileInView={{ filter: 'grayscale(0) blur(0px)', opacity: 1 }}
+                    initial={{ filter: 'grayscale(1)', opacity: 0.35, scale: 1.06 }}
+                    whileInView={{ filter: 'grayscale(0)', opacity: 1, scale: 1 }}
                     viewport={{ once: true, margin: '-60px' }}
-                    transition={{ duration: 0.9, ease: 'easeOut', delay: 0.2 }}
+                    transition={{ duration: 0.9, ease: 'easeOut', delay: 0.25 }}
                   />
                 )}
               </div>

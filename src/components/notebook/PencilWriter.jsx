@@ -42,6 +42,7 @@ function PencilWriter({ words = DEFAULT_WORDS, color = '#4a90d9' }) {
 
   const wrapCtrl = useAnimationControls()
   const scratchCtrl = useAnimationControls()
+  const pencilCtrl = useAnimationControls()
   const eraserCtrl = useAnimationControls()
   const cancelledRef = useRef(false)
 
@@ -65,7 +66,8 @@ function PencilWriter({ words = DEFAULT_WORDS, color = '#4a90d9' }) {
         setShowPencil(true)
         setShowEraser(false)
         wrapCtrl.set({ opacity: 1 })
-        scratchCtrl.set({ clipPath: 'inset(0 100% 0 0)' })
+        scratchCtrl.set({ pathLength: 0 })
+        pencilCtrl.set({ left: '100%', rotate: 0 })
 
         // write, char by char
         for (let i = 0; i <= word.length; i++) {
@@ -76,9 +78,18 @@ function PencilWriter({ words = DEFAULT_WORDS, color = '#4a90d9' }) {
         await wait(900)
         if (cancelledRef.current) return
 
-        // scribble out (clip reveal, left to right)
+        // scribble out — the pencil drags back and forth while the strike-through
+        // stroke draws itself, like actually scratching the word out
+        // Linear timing on BOTH so the pencil tip stays in sync with the ink.
+        await Promise.all([
+          scratchCtrl.start({ pathLength: 1, transition: { duration: 0.55, ease: 'linear' } }),
+          pencilCtrl.start({
+            left: ['100%', '2%', '97%', '4%'],
+            rotate: [0, -5, 4, -5],
+            transition: { duration: 0.55, ease: 'linear', times: [0, 0.34, 0.67, 1] },
+          }),
+        ])
         setShowPencil(false)
-        await scratchCtrl.start({ clipPath: 'inset(0 0% 0 0)', transition: { duration: 0.5, ease: 'easeInOut' } })
         await wait(280)
         if (cancelledRef.current) return
 
@@ -107,23 +118,27 @@ function PencilWriter({ words = DEFAULT_WORDS, color = '#4a90d9' }) {
       <motion.span animate={wrapCtrl} style={{ position: 'relative', display: 'inline-block' }}>
         <span style={{ color }}>{typed || '​'}</span>
 
-        {/* scribble-out stroke — revealed cleanly left-to-right via clip */}
-        <motion.svg
+        {/* scratch-out stroke — three back-and-forth passes that draw on like
+            real pencil strokes (starts at the right, where the pencil is) */}
+        <svg
           width="100%" height="22" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"
-          initial={{ clipPath: 'inset(0 100% 0 0)' }} animate={scratchCtrl}
           style={{ position: 'absolute', left: 0, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', overflow: 'visible' }}
         >
-          <path
-            d="M-3 14 C 18 4, 40 18, 62 8 C 82 2, 96 13, 103 9 C 96 15, 80 6, 60 15 C 40 20, 18 9, -3 15"
+          <motion.path
+            d="M 97 7 C 72 3, 36 10, 3 8 C 34 13, 68 6, 96 12 C 66 17, 32 10, 5 16"
             stroke={color} strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"
+            initial={{ pathLength: 0 }} animate={scratchCtrl}
           />
-        </motion.svg>
+        </svg>
 
-        {/* pencil rides the writing cursor (right edge of text) */}
+        {/* pencil rides the writing cursor, then scribbles across during the scratch-out */}
         {showPencil && (
-          <span aria-hidden="true" style={{ position: 'absolute', left: '100%', bottom: '-0.5em', pointerEvents: 'none' }}>
+          <motion.span
+            aria-hidden="true" animate={pencilCtrl}
+            style={{ position: 'absolute', left: '100%', bottom: '-0.5em', pointerEvents: 'none' }}
+          >
             <PencilIcon />
-          </span>
+          </motion.span>
         )}
 
         {/* eraser sweeps across during erase */}
