@@ -14,8 +14,11 @@ function ThemeToggle() {
   const [theme, setTheme] = useState('paper')
 
   useEffect(() => {
+    // Mirror the boot script in index.html: saved choice wins, otherwise
+    // first-time visitors get the theme their OS prefers.
     const saved = localStorage.getItem('theme')
-    const initial = saved === 'chalk' ? 'chalk' : 'paper'
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const initial = saved === 'chalk' || (!saved && prefersDark) ? 'chalk' : 'paper'
     setTheme(initial)
     applyTheme(initial)
   }, [])

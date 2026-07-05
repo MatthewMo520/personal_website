@@ -60,6 +60,10 @@
     <meta property="twitter:image" content="https://www.matthew-mo.com/og-image.png" />
     <meta property="twitter:image:alt" content="Matthew Mo - Data Science Portfolio" />
 
+    <!-- GoatCounter analytics (privacy-friendly, no cookies). Requires the
+         free account "matthewmo" at goatcounter.com; harmless 404s until then. -->
+    <script data-goatcounter="https://matthewmo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
     <!-- JSON-LD Structured Data for Rich Search Results -->
     <script type="application/ld+json">
     {
@@ -84,8 +88,11 @@
   </head>
   <body>
     <script>
+      // Saved choice wins; first-time visitors get the theme their OS prefers.
       try {
-        if (localStorage.getItem('theme') === 'chalk') {
+        var saved = localStorage.getItem('theme')
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (saved === 'chalk' || (!saved && prefersDark)) {
           document.documentElement.dataset.theme = 'chalk'
           var m = document.querySelector('meta[name="theme-color"]')
           if (m) m.content = '#1f282b'
