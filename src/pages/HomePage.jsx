@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import NotebookNav from '../components/notebook/NotebookNav'
 import SpiralBinding from '../components/notebook/SpiralBinding'
 import ScrollProgress from '../components/notebook/ScrollProgress'
@@ -9,10 +10,18 @@ import ExperienceSection from '../components/notebook/ExperienceSection'
 import ProjectsSection from '../components/notebook/ProjectsSection'
 import ContactSection from '../components/notebook/ContactSection'
 import NotebookFooter from '../components/notebook/NotebookFooter'
-/* Torn-paper edge between sections — reads like flipping to a new page. */
+/* Torn-paper edge between sections — tears across left-to-right as it scrolls
+   into view, like the page ripping to reveal the next one. */
 function TornDivider() {
   return (
-    <div style={{ paddingLeft: 'var(--gutter)', position: 'relative', lineHeight: 0 }} aria-hidden="true">
+    <motion.div
+      style={{ paddingLeft: 'var(--gutter)', position: 'relative', lineHeight: 0 }}
+      aria-hidden="true"
+      initial={{ clipPath: 'inset(0 100% 0 0)' }}
+      whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.7, ease: 'easeInOut' }}
+    >
       <svg width="100%" height="22" viewBox="0 0 1200 22" preserveAspectRatio="none" style={{ display: 'block' }}>
         <path
           d="M0 0 L1200 0 L1200 9 L1176 14 L1150 7 L1120 16 L1092 8 L1060 15 L1030 6 L1000 14 L968 8 L940 16 L908 7 L878 15 L846 9 L816 17 L784 8 L754 14 L722 7 L692 16 L660 9 L630 15 L598 7 L568 16 L536 8 L506 14 L474 7 L444 16 L412 9 L382 14 L350 7 L320 16 L288 8 L258 15 L226 7 L196 16 L164 9 L134 14 L102 7 L72 16 L40 8 L12 14 L0 9 Z"
@@ -28,7 +37,7 @@ function TornDivider() {
           strokeLinejoin="round"
         />
       </svg>
-    </div>
+    </motion.div>
   )
 }
 

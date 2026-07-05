@@ -31,9 +31,10 @@ function HeroSection() {
   const contentOpacity = useTransform(scrollY, [0, 450], [1, 0.15])
 
   useEffect(() => {
+    // Underline draws right after the last letter of the name lands.
     const timer = setTimeout(() => {
       scribbleControls.start({ pathLength: 1, opacity: 1, transition: { duration: 1.1, ease: 'easeInOut' } })
-    }, 700)
+    }, 1100)
     return () => clearTimeout(timer)
   }, [scribbleControls])
 
@@ -113,9 +114,9 @@ function HeroSection() {
         style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 text-center max-w-3xl mx-auto px-6 py-16"
       >
-        {/* Main name */}
-        <motion.h1
-          variants={item}
+        {/* Main name — letters land one by one, like being written quickly */}
+        <h1
+          aria-label="Matthew Mo"
           className="font-caveat font-bold leading-none mb-4"
           style={{
             fontSize: 'clamp(72px, 12vw, 110px)',
@@ -123,8 +124,19 @@ function HeroSection() {
             letterSpacing: '-0.02em'
           }}
         >
-          Matthew Mo
-        </motion.h1>
+          {'Matthew Mo'.split('').map((ch, i) => (
+            <motion.span
+              key={i}
+              aria-hidden="true"
+              style={{ display: 'inline-block', whiteSpace: 'pre' }}
+              initial={{ opacity: 0, y: 20, rotate: -8 }}
+              animate={{ opacity: 1, y: 0, rotate: 0 }}
+              transition={{ delay: 0.3 + i * 0.05, type: 'spring', stiffness: 340, damping: 20 }}
+            >
+              {ch}
+            </motion.span>
+          ))}
+        </h1>
 
         {/* Scribble underline */}
         <motion.div variants={item} className="flex justify-center mb-2 -mt-2">

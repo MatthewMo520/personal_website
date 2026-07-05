@@ -75,11 +75,14 @@ function ProjectCard({ project, index }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      // Card gets "placed down" on the desk: rises in flat, then settles into
+      // its resting tilt with a springy overshoot.
+      initial={{ opacity: 0, y: 44, rotate: 0, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, rotate: rotation, scale: 1 }}
       viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.55, delay: index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
+      transition={{ type: 'spring', stiffness: 90, damping: 14, mass: 0.8, delay: index * 0.1 }}
       whileHover={{ y: -8, transition: { duration: 0.25 } }}
+      whileTap={{ scale: 0.97 }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
       onClick={() => setFlipped((f) => !f)}
@@ -94,11 +97,21 @@ function ProjectCard({ project, index }) {
       aria-pressed={flipped}
       aria-label={`${project.title} — click to ${flipped ? 'see photo' : 'read details'}`}
       className="cursor-pointer"
-      style={{ rotate: rotation, position: 'relative', height: '430px', perspective: '1500px' }}
+      style={{ position: 'relative', height: '430px', perspective: '1500px' }}
     >
+      {/* Card is "picked up" while it turns — scales up mid-flip, settles back
+          down. initial={false} stops the pickup from firing on mount. */}
       <motion.div
-        animate={{ rotateY: flipped ? 180 : 0 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+        initial={false}
+        animate={flipped ? 'back' : 'front'}
+        variants={{
+          front: { rotateY: 0, scale: [null, 1.05, 1] },
+          back: { rotateY: 180, scale: [null, 1.05, 1] },
+        }}
+        transition={{
+          rotateY: { type: 'spring', stiffness: 260, damping: 26 },
+          scale: { duration: 0.5, times: [0, 0.5, 1], ease: 'easeInOut' },
+        }}
         style={{ position: 'relative', width: '100%', height: '100%', transformStyle: 'preserve-3d' }}
       >
         {/* ---------- FRONT ---------- */}

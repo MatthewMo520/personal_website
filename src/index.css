@@ -300,6 +300,43 @@ body {
   to { stroke-dashoffset: 0; }
 }
 
+/* Doodle idle loops — CSS so they run on the compositor, not the JS main thread */
+.doodle-float { animation: float 5s ease-in-out infinite; }
+.doodle-float-slow { animation: floatSlow 7s ease-in-out infinite; }
+.doodle-wiggle { animation: wiggle 3s ease-in-out infinite; }
+.doodle-twinkle { animation: twinkle 5s ease-in-out infinite; }
+.doodle-spin { animation: spin 12s linear infinite; }
+.doodle-drift { animation: drift 8s ease-in-out infinite; }
+.doodle-nudge { animation: nudge 2.5s ease-in-out infinite; }
+.doodle-dart { animation: dart 6s ease-in-out infinite; }
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  40% { transform: translateY(-14px) rotate(-4deg); }
+  70% { transform: translateY(-6px) rotate(3deg); }
+}
+@keyframes twinkle {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  30% { transform: rotate(15deg) scale(1.1); }
+  60% { transform: rotate(-10deg) scale(1); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+@keyframes dart {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(8px, -8px) rotate(5deg); }
+  66% { transform: translate(-4px, 4px) rotate(-3deg); }
+}
+
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(8px); }

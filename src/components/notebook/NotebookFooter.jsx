@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion'
+
 const quickLinks = [
   { label: 'About', id: 'about' },
   { label: 'Experience', id: 'experience' },
@@ -21,7 +23,13 @@ function NotebookFooter() {
       }}
     >
       {/* Quick links */}
-      <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-5">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, ease: 'easeOut' }}
+        className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-5"
+      >
         {quickLinks.map(({ label, id }) => (
           <button
             key={id}
@@ -43,15 +51,10 @@ function NotebookFooter() {
         >
           ↑ Back to top
         </button>
-      </div>
+      </motion.div>
 
       <p className="font-caveat text-lg" style={{ color: 'var(--body)' }}>
         © 2026 Matthew Mo. All rights reserved.
-      </p>
-      <p className="text-xs mt-1" style={{ color: 'var(--body)', opacity: 0.8, fontFamily: "'Nunito', sans-serif" }}>
-        Built with React + Vite ·{' '}
-        <span style={{ color: '#f5c842' }}>✦</span>{' '}
-        Handcrafted with care
       </p>
     </footer>
   )

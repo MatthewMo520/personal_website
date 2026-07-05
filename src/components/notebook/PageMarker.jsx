@@ -4,10 +4,10 @@ import { motion } from 'framer-motion'
 function PageMarker({ number, label, color = '#4a90d9' }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: -10 }}
-      whileInView={{ opacity: 0.75, y: 0 }}
+      initial={{ opacity: 0, y: -22, rotate: -3 }}
+      whileInView={{ opacity: 0.75, y: 0, rotate: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.4 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 14 }}
       className="absolute hide-mobile"
       style={{ top: 0, right: '6%', color }}
       aria-hidden="true"

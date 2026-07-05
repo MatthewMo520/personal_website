@@ -154,10 +154,12 @@ function AboutSection() {
             {skillSets.map((set, si) => (
               <motion.div
                 key={set.category}
-                initial={{ opacity: 0, y: 20, rotate: stickyRotations[si] }}
-                whileInView={{ opacity: 1, y: 0, rotate: stickyRotations[si] }}
+                // Sticky note "slaps on": arrives oversized and over-rotated,
+                // snaps into its resting tilt.
+                initial={{ opacity: 0, scale: 1.25, rotate: stickyRotations[si] * 4 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: stickyRotations[si] }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: si * 0.1 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 16, delay: si * 0.09 }}
                 whileHover={{ rotate: 0, y: -4, transition: { duration: 0.2 } }}
                 className="relative p-4"
                 style={{

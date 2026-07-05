@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
 import ThemeToggle from './ThemeToggle'
 
 const links = [
@@ -13,6 +13,12 @@ const links = [
 function NotebookNav() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState('home')
+
+  // Nav "lifts off the page" once you scroll — flat at the top, soft paper
+  // shadow after. Threshold toggle only; no per-frame work.
+  const [scrolled, setScrolled] = useState(false)
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 12))
 
   // Scroll-spy: highlight the link for whichever section is centered in view.
   useEffect(() => {
@@ -50,19 +56,23 @@ function NotebookNav() {
         backgroundColor: 'var(--nav-bg)',
         backdropFilter: 'blur(8px)', // lighter blur — backdrop-filter re-blurs on every scroll frame
         borderBottom: '1px solid rgba(74, 144, 217, 0.15)',
+        boxShadow: scrolled ? '0 4px 16px rgba(26, 26, 46, 0.10)' : '0 4px 16px rgba(26, 26, 46, 0)',
+        transition: 'box-shadow 0.35s ease',
         paddingLeft: 'var(--gutter)' // offset for spiral binding
       }}
     >
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
         {/* Logo */}
-        <button
+        <motion.button
           onClick={() => scrollTo('#home')}
+          whileHover={{ rotate: -4, scale: 1.08 }}
+          whileTap={{ scale: 0.92 }}
           className="font-caveat text-2xl font-bold"
           style={{ color: 'var(--ink)', letterSpacing: '-0.02em' }}
         >
           MM
           <span style={{ color: '#4a90d9' }}>.</span>
-        </button>
+        </motion.button>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-6">
