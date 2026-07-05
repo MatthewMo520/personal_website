@@ -13,6 +13,14 @@
     <!-- Web App Manifest -->
     <link rel="manifest" href="/manifest.json" />
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap"
+    />
+
     <!-- Theme Color (matches navy background) -->
     <meta name="theme-color" content="#fafaf7" />
     <meta name="msapplication-TileColor" content="#fafaf7" />
@@ -75,7 +83,13 @@
   </head>
   <body>
     <script>
-      try { if (localStorage.getItem('theme') === 'chalk') document.documentElement.dataset.theme = 'chalk' } catch (e) {}
+      try {
+        if (localStorage.getItem('theme') === 'chalk') {
+          document.documentElement.dataset.theme = 'chalk'
+          var m = document.querySelector('meta[name="theme-color"]')
+          if (m) m.content = '#1f282b'
+        }
+      } catch (e) {}
     </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

@@ -3,6 +3,13 @@ import { motion } from 'framer-motion'
 
 /* Day (notebook) <-> night (chalkboard) toggle. Persists to localStorage
    and flips the data-theme attribute the CSS color tokens hang off of. */
+/* Keeps the mobile browser chrome color in sync with the active theme. */
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.content = theme === 'chalk' ? '#1f282b' : '#fafaf7'
+}
+
 function ThemeToggle() {
   const [theme, setTheme] = useState('paper')
 
@@ -10,13 +17,13 @@ function ThemeToggle() {
     const saved = localStorage.getItem('theme')
     const initial = saved === 'chalk' ? 'chalk' : 'paper'
     setTheme(initial)
-    document.documentElement.dataset.theme = initial
+    applyTheme(initial)
   }, [])
 
   const toggle = () => {
     const next = theme === 'chalk' ? 'paper' : 'chalk'
     setTheme(next)
-    document.documentElement.dataset.theme = next
+    applyTheme(next)
     localStorage.setItem('theme', next)
   }
 

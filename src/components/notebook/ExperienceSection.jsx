@@ -6,6 +6,17 @@ import Annotation from './Annotation'
 
 const experiences = [
   {
+    company: 'Lyyvora',
+    role: 'Machine Learning Engineer',
+    location: 'Remote',
+    period: 'May 2026 — Present',
+    color: '#f0a86f',
+    bullets: [
+      'Built a web scraper aggregating 3,000+ podcast outreach candidates and an LLM pipeline (Groq) that auto-generates and sends personalized marketing emails, eliminating manual outreach drafting entirely.',
+    ],
+    tags: ['Python', 'Groq', 'LLM', 'Web Scraping'],
+  },
+  {
     company: 'Scotiabank',
     role: 'Data Science Intern',
     location: 'Toronto, ON',
@@ -28,17 +39,6 @@ const experiences = [
       'Built a voice-to-database pipeline with Whisper (ASR) + spaCy for entity extraction, achieving 91% entity accuracy and cutting manual data entry ~60% in field trials.',
     ],
     tags: ['Whisper', 'spaCy', 'NLP', 'Python'],
-  },
-  {
-    company: 'Lyyvora',
-    role: 'Machine Learning Engineer',
-    location: 'Remote',
-    period: 'May 2026 — Present',
-    color: '#f0a86f',
-    bullets: [
-      'Built a web scraper aggregating 3,000+ podcast outreach candidates and an LLM pipeline (Groq) that auto-generates and sends personalized marketing emails, eliminating manual outreach drafting entirely.',
-    ],
-    tags: ['Python', 'Groq', 'LLM', 'Web Scraping'],
   },
 ]
 
@@ -164,7 +164,7 @@ function ExperienceCard({ exp }) {
         </motion.div>
 
         <motion.p variants={lineIn} className="font-caveat font-bold mb-4" style={{ fontSize: '19px', color: exp.color }}>
-          {exp.company} <span style={{ color: '#718096', fontWeight: 400 }}>· {exp.location}</span>
+          {exp.company} <span style={{ color: 'var(--body)', fontWeight: 400 }}>· {exp.location}</span>
         </motion.p>
 
         <motion.ul variants={tagsWrap} className="space-y-2 mb-4">
@@ -226,7 +226,7 @@ function ExperienceSection() {
   return (
     <section id="experience" className="py-20 relative overflow-hidden" style={{ paddingLeft: 'var(--gutter)' }}>
       <PageMarker number={2} label="experience" color="#4a90d9" />
-      <Annotation arrow="left" color="#e07a5f" rotate={-6} style={{ top: '30%', right: '5%' }}>
+      <Annotation arrow="left" color="#e07a5f" rotate={-6} style={{ top: '22%', right: '5%' }}>
         current role!
       </Annotation>
       {/* Decorative doodles */}
@@ -268,7 +268,7 @@ function ExperienceSection() {
           <div
             aria-hidden="true"
             className="absolute"
-            style={{ left: '20px', top: '16px', bottom: '16px', width: '0', borderLeft: '2px dashed #c8d6e8' }}
+            style={{ left: '20px', top: '16px', bottom: '16px', width: '0', borderLeft: '2px dashed var(--line)' }}
           />
           {/* Scroll-drawn progress line */}
           <motion.div

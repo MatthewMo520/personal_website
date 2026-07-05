@@ -265,7 +265,7 @@ function HeroSection() {
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <div className="flex flex-col items-center gap-1" style={{ color: '#718096' }}>
+          <div className="flex flex-col items-center gap-1" style={{ color: 'var(--body)' }}>
             <span className="font-caveat text-sm">scroll down</span>
             <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />

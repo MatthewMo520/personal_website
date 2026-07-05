@@ -16,13 +16,14 @@ function TornDivider() {
       <svg width="100%" height="22" viewBox="0 0 1200 22" preserveAspectRatio="none" style={{ display: 'block' }}>
         <path
           d="M0 0 L1200 0 L1200 9 L1176 14 L1150 7 L1120 16 L1092 8 L1060 15 L1030 6 L1000 14 L968 8 L940 16 L908 7 L878 15 L846 9 L816 17 L784 8 L754 14 L722 7 L692 16 L660 9 L630 15 L598 7 L568 16 L536 8 L506 14 L474 7 L444 16 L412 9 L382 14 L350 7 L320 16 L288 8 L258 15 L226 7 L196 16 L164 9 L134 14 L102 7 L72 16 L40 8 L12 14 L0 9 Z"
-          fill="#ffffff"
+          fill="var(--card)"
           opacity="0.55"
         />
         <path
           d="M0 9 L12 14 L40 8 L72 16 L102 7 L134 14 L164 9 L196 16 L226 7 L258 15 L288 8 L320 16 L350 7 L382 14 L412 9 L444 16 L474 7 L506 14 L536 8 L568 16 L598 7 L630 15 L660 9 L692 16 L722 7 L754 14 L784 8 L816 17 L846 9 L878 15 L908 7 L940 16 L968 8 L1000 14 L1030 6 L1060 15 L1092 8 L1120 16 L1150 7 L1176 14 L1200 9"
           fill="none"
-          stroke="rgba(74,144,217,0.22)"
+          stroke="var(--line)"
+          strokeOpacity="0.45"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
