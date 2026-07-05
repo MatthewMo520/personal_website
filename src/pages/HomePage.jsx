@@ -3,7 +3,6 @@ import NotebookNav from '../components/notebook/NotebookNav'
 import SpiralBinding from '../components/notebook/SpiralBinding'
 import ScrollProgress from '../components/notebook/ScrollProgress'
 import FlyingPaperPlane from '../components/notebook/FlyingPaperPlane'
-import InkCursor from '../components/notebook/InkCursor'
 import HeroSection from '../components/notebook/HeroSection'
 import AboutSection from '../components/notebook/AboutSection'
 import ExperienceSection from '../components/notebook/ExperienceSection'
@@ -61,9 +60,6 @@ function HomePage() {
 
       {/* Paper airplane that flies down the page as you scroll */}
       <FlyingPaperPlane />
-
-      {/* Pen ink-trail that follows the cursor */}
-      <InkCursor />
 
       {/* Fixed spiral binding on left */}
       <SpiralBinding />

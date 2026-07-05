@@ -101,7 +101,9 @@ function HeroSection() {
           aria-label="Matthew Mo"
           className="font-caveat font-bold leading-none mb-4"
           style={{
-            fontSize: 'clamp(72px, 12vw, 110px)',
+            // 13vw floor keeps the unbreakable letter-span name on one line
+            // on phones (each letter is an inline-block; the line can't wrap)
+            fontSize: 'clamp(44px, 13vw, 110px)',
             color: 'var(--ink)',
             letterSpacing: '-0.02em'
           }}
