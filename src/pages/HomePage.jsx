@@ -38,6 +38,15 @@ function HomePage() {
       className="min-h-screen notebook-bg"
       style={{ position: 'relative' }}
     >
+      {/* Keyboard users can jump past the nav straight to the page content */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-16 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md font-caveat font-bold"
+        style={{ backgroundColor: '#4a90d9', color: '#ffffff', boxShadow: '2px 3px 0 var(--shadow)' }}
+      >
+        Skip to content
+      </a>
+
       {/* Scroll progress bar */}
       <ScrollProgress />
 

@@ -16,21 +16,21 @@ const skillSets = [
     color: '#f0a86f',
     bg: 'rgba(240,168,111,0.12)',
     border: 'rgba(240,168,111,0.3)',
-    skills: ['Scikit-learn', 'Pandas', 'NumPy', 'PySpark', 'XGBoost']
+    skills: ['PyTorch', 'Scikit-learn', 'Pandas', 'NumPy', 'PySpark', 'XGBoost']
   },
   {
     category: 'Web Dev',
     color: '#6bc47a',
     bg: 'rgba(107,196,122,0.12)',
     border: 'rgba(107,196,122,0.3)',
-    skills: ['React', 'Flask', 'Node.js', 'Express', 'Tailwind CSS']
+    skills: ['React', 'FastAPI', 'Flask', 'Node.js', 'Express', 'Tailwind CSS']
   },
   {
     category: 'Tools',
     color: '#b8860b',
     bg: 'rgba(245,200,66,0.15)',
     border: 'rgba(245,200,66,0.4)',
-    skills: ['Git', 'MongoDB', 'SQLAlchemy', 'Jupyter']
+    skills: ['Docker', 'Git', 'PostgreSQL', 'MongoDB', 'SQLAlchemy', 'Jupyter']
   }
 ]
 

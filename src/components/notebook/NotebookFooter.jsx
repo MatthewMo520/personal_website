@@ -45,10 +45,10 @@ function NotebookFooter() {
         </button>
       </div>
 
-      <p className="font-caveat text-lg" style={{ color: '#6b7280' }}>
+      <p className="font-caveat text-lg" style={{ color: 'var(--body)' }}>
         © 2026 Matthew Mo. All rights reserved.
       </p>
-      <p className="text-xs mt-1" style={{ color: '#857f76', fontFamily: "'Nunito', sans-serif" }}>
+      <p className="text-xs mt-1" style={{ color: 'var(--body)', opacity: 0.8, fontFamily: "'Nunito', sans-serif" }}>
         Built with React + Vite ·{' '}
         <span style={{ color: '#f5c842' }}>✦</span>{' '}
         Handcrafted with care

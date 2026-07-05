@@ -113,20 +113,6 @@ function HeroSection() {
         style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 text-center max-w-3xl mx-auto px-6 py-16"
       >
-        {/* Small label */}
-        <motion.div variants={item} className="mb-4">
-          <span
-            className="font-caveat text-lg font-semibold px-4 py-1 rounded-full"
-            style={{
-              backgroundColor: 'rgba(74,144,217,0.12)',
-              color: '#4a90d9',
-              border: '1.5px dashed #4a90d9'
-            }}
-          >
-            ✦ portfolio 2026
-          </span>
-        </motion.div>
-
         {/* Main name */}
         <motion.h1
           variants={item}

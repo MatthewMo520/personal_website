@@ -26,7 +26,8 @@ function NotFound() {
         </h1>
 
         <h2 className="font-caveat font-bold mb-3" style={{ fontSize: 'clamp(28px, 5vw, 44px)', color: '#4a90d9' }}>
-          <span className="highlight-underline">This page got erased</span>
+          {/* static `swiped`: the swipe-in is scroll-triggered elsewhere; here it must just show */}
+          <span className="highlight-underline swiped">This page got erased</span>
         </h2>
 
         <p
