@@ -46,10 +46,10 @@ function Rocket({ style }) {
       style={{ opacity: 0.5, ...style }}
     >
       <path d="M26 4 C26 4 36 16 36 32 L26 42 L16 32 C16 16 26 4 26 4Z"
-        fill="#f0a86f" stroke="#1a1a2e" strokeWidth="1.5" />
+        fill="#f0a86f" stroke="var(--ink)" strokeWidth="1.5" />
       <circle cx="26" cy="24" r="5" fill="white" stroke="#4a90d9" strokeWidth="1.5" />
-      <path d="M16 32 L10 40 L16 38Z" fill="#f5c842" stroke="#1a1a2e" strokeWidth="1" />
-      <path d="M36 32 L42 40 L36 38Z" fill="#f5c842" stroke="#1a1a2e" strokeWidth="1" />
+      <path d="M16 32 L10 40 L16 38Z" fill="#f5c842" stroke="var(--ink)" strokeWidth="1" />
+      <path d="M36 32 L42 40 L36 38Z" fill="#f5c842" stroke="var(--ink)" strokeWidth="1" />
       <path d="M22 42 L20 54 L26 50 L32 54 L30 42Z" fill="#e8e8e8" stroke="#aaa" strokeWidth="1" />
       <path d="M22 54 Q24 60 26 62 Q28 60 30 54" stroke="#f0a86f" strokeWidth="2" fill="none" />
     </svg>
@@ -65,7 +65,7 @@ function Lightbulb({ style }) {
       style={{ opacity: 0.5, ...style }}
     >
       <path d="M23 4 C12 4 5 13 5 22 C5 29 9 35 15 38 L15 46 L31 46 L31 38 C37 35 41 29 41 22 C41 13 34 4 23 4Z"
-        fill="#fff9d0" stroke="#1a1a2e" strokeWidth="1.5" />
+        fill="#fff9d0" stroke="var(--ink)" strokeWidth="1.5" />
       <path d="M15 46 L31 46 L31 50 L15 50Z" fill="#e0e0e0" stroke="#aaa" strokeWidth="1" />
       <path d="M17 50 L17 54 L29 54 L29 50" fill="#e0e0e0" stroke="#aaa" strokeWidth="1" />
       <path d="M23 10 L23 16 M17 14 L20 18 M29 14 L26 18" stroke="#f5c842" strokeWidth="2" strokeLinecap="round" />
@@ -83,7 +83,7 @@ function Star({ style, size = 24, color = '#f5c842' }) {
       style={{ opacity: 0.65, animationDuration: `${4 + (size % 5) * 0.6}s`, ...style }}
     >
       <path d="M12 2L14.5 9H22L16 13.5L18.5 20.5L12 16L5.5 20.5L8 13.5L2 9H9.5L12 2Z"
-        fill={color} stroke="#1a1a2e" strokeWidth="1" />
+        fill={color} stroke="var(--ink)" strokeWidth="1" />
     </svg>
   )
 }
@@ -100,7 +100,7 @@ function BarChart({ style }) {
       <rect x="18" y="18" width="10" height="30" rx="2" fill="#f5c842" opacity="0.8" />
       <rect x="32" y="8" width="10" height="40" rx="2" fill="#f0a86f" opacity="0.8" />
       <rect x="46" y="22" width="10" height="26" rx="2" fill="#6bc47a" opacity="0.7" />
-      <line x1="2" y1="48" x2="58" y2="48" stroke="#1a1a2e" strokeWidth="1.5" />
+      <line x1="2" y1="48" x2="58" y2="48" stroke="var(--ink)" strokeWidth="1.5" />
     </svg>
   )
 }
@@ -194,10 +194,10 @@ function Pencil({ style }) {
       width="20" height="64" viewBox="0 0 20 64" fill="none"
       style={{ opacity: 0.45, animationDuration: '4s', ...style }}
     >
-      <rect x="4" y="4" width="12" height="46" rx="2" fill="#f5c842" stroke="#1a1a2e" strokeWidth="1" />
-      <path d="M4 50 L10 60 L16 50Z" fill="#f0d090" stroke="#1a1a2e" strokeWidth="1" />
+      <rect x="4" y="4" width="12" height="46" rx="2" fill="#f5c842" stroke="var(--ink)" strokeWidth="1" />
+      <path d="M4 50 L10 60 L16 50Z" fill="#f0d090" stroke="var(--ink)" strokeWidth="1" />
       <path d="M8 60 L10 64 L12 60Z" fill="#f0a86f" />
-      <rect x="4" y="4" width="12" height="8" rx="2" fill="#e0e0e0" stroke="#1a1a2e" strokeWidth="1" />
+      <rect x="4" y="4" width="12" height="8" rx="2" fill="#e0e0e0" stroke="var(--ink)" strokeWidth="1" />
     </svg>
   )
 }
@@ -212,10 +212,10 @@ function Shuttlecock({ style, size = 50 }) {
       width={size} height={size * 1.15} viewBox="0 0 48 56" fill="none"
       style={{ opacity: 0.5, ...style }}
     >
-      <path d="M16 40 L6 10 Q24 2 42 10 L32 40 Z" fill="white" stroke="#1a1a2e" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M16 40 L6 10 Q24 2 42 10 L32 40 Z" fill="white" stroke="var(--ink)" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="M20 40 L14 10 M24 41 L24 6 M28 40 L34 10" stroke="#4a90d9" strokeWidth="1" />
-      <path d="M13 24 Q24 20 35 24" stroke="#1a1a2e" strokeWidth="1" fill="none" strokeDasharray="2 2" />
-      <path d="M16 40 Q24 52 32 40 Z" fill="#f0a86f" stroke="#1a1a2e" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M13 24 Q24 20 35 24" stroke="var(--ink)" strokeWidth="1" fill="none" strokeDasharray="2 2" />
+      <path d="M16 40 Q24 52 32 40 Z" fill="#f0a86f" stroke="var(--ink)" strokeWidth="1.5" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -233,8 +233,8 @@ function Frisbee({ style, size = 60 }) {
       width={size} height={size * 0.6} viewBox="0 0 64 38" fill="none"
       style={{ opacity: 0.5, animationDuration: '6s', ...style }}
     >
-      <path d="M4 17 Q4 23 6 25 Q32 35 58 25 Q60 23 60 17" fill="#5ab06a" stroke="#1a1a2e" strokeWidth="1.5" strokeLinejoin="round" />
-      <ellipse cx="32" cy="16" rx="28" ry="11" fill="#6bc47a" stroke="#1a1a2e" strokeWidth="1.5" />
+      <path d="M4 17 Q4 23 6 25 Q32 35 58 25 Q60 23 60 17" fill="#5ab06a" stroke="var(--ink)" strokeWidth="1.5" strokeLinejoin="round" />
+      <ellipse cx="32" cy="16" rx="28" ry="11" fill="#6bc47a" stroke="var(--ink)" strokeWidth="1.5" />
       <ellipse cx="32" cy="14" rx="19" ry="6.5" fill="none" stroke="#ffffff" strokeWidth="1.5" opacity="0.6" />
     </svg>
   )
