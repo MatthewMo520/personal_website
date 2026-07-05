@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
 import { PaperPlane, Gear, Star, Boba, Goggles } from './DoodleElements'
 import PageMarker from './PageMarker'
+import SketchHeading from './SketchHeading'
+import Magnetic from './Magnetic'
 
 /* Staggered cascade: tag → heading → text → CTA → socials, instead of one flat fade. */
 const cascade = {
@@ -66,13 +68,9 @@ function ContactSection() {
           </motion.div>
 
           {/* Heading */}
-          <motion.h2
-            variants={item}
-            className="font-caveat font-bold mb-4"
-            style={{ fontSize: 'clamp(48px, 8vw, 80px)', color: 'var(--ink)', lineHeight: 1.1 }}
-          >
-            Get In Touch
-          </motion.h2>
+          <div className="mb-4">
+            <SketchHeading text="Get In Touch" style={{ fontSize: 'clamp(48px, 8vw, 80px)', lineHeight: 1.1 }} />
+          </div>
 
           {/* Subtitle */}
           <motion.p
@@ -85,21 +83,24 @@ function ContactSection() {
             I'd love to hear from you!
           </motion.p>
 
-          {/* CTA */}
-          <motion.a
-            variants={item}
-            whileHover={{ x: -2, y: -2, boxShadow: '6px 7px 0 var(--shadow)' }}
-            whileTap={{ x: 1, y: 1, boxShadow: '2px 3px 0 var(--shadow)' }}
-            href="mailto:mzmo@uwaterloo.ca"
-            className="font-caveat text-xl font-bold inline-block px-10 py-4 rounded-md mb-10"
-            style={{
-              backgroundColor: '#4a90d9',
-              color: '#ffffff',
-              boxShadow: '4px 5px 0 var(--shadow)'
-            }}
-          >
-            Contact Me →
-          </motion.a>
+          {/* CTA — magnetic: drifts toward the cursor while hovered */}
+          <motion.div variants={item} className="inline-block mb-10">
+            <Magnetic strength={0.3}>
+              <motion.a
+                whileHover={{ x: -2, y: -2, boxShadow: '6px 7px 0 var(--shadow)' }}
+                whileTap={{ x: 1, y: 1, boxShadow: '2px 3px 0 var(--shadow)' }}
+                href="mailto:mzmo@uwaterloo.ca"
+                className="font-caveat text-xl font-bold inline-block px-10 py-4 rounded-md"
+                style={{
+                  backgroundColor: '#4a90d9',
+                  color: '#ffffff',
+                  boxShadow: '4px 5px 0 var(--shadow)'
+                }}
+              >
+                Contact Me →
+              </motion.a>
+            </Magnetic>
+          </motion.div>
 
           {/* Divider */}
           <motion.div variants={item} className="flex items-center gap-3 my-8">

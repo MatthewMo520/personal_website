@@ -70,8 +70,14 @@ function ProjectCard({ project, index }) {
   const [flipped, setFlipped] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [imgError, setImgError] = useState(false)
+  const [burst, setBurst] = useState(0) // increments per flip; keys a fresh star burst
   const rotation = rotations[index % rotations.length]
   const tape = tapeVariants[index % tapeVariants.length]
+
+  const flip = () => {
+    setFlipped((f) => !f)
+    setBurst((b) => b + 1)
+  }
 
   return (
     <motion.div
@@ -85,11 +91,11 @@ function ProjectCard({ project, index }) {
       whileTap={{ scale: 0.97 }}
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
-      onClick={() => setFlipped((f) => !f)}
+      onClick={flip}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
-          setFlipped((f) => !f)
+          flip()
         }
       }}
       role="button"
@@ -99,6 +105,26 @@ function ProjectCard({ project, index }) {
       className="cursor-pointer"
       style={{ position: 'relative', height: '430px', perspective: '1500px' }}
     >
+      {/* Little stars burst off the tape each time the card flips */}
+      {burst > 0 && (
+        <span
+          key={burst}
+          aria-hidden="true"
+          style={{ position: 'absolute', top: '-4px', left: '50%', zIndex: 4, pointerEvents: 'none' }}
+        >
+          {[-1, 0, 1].map((d) => (
+            <motion.span
+              key={d}
+              initial={{ opacity: 1, x: 0, y: 0, scale: 0.3, rotate: 0 }}
+              animate={{ opacity: 0, x: d * 30, y: -30 - Math.abs(d) * 8, scale: 1, rotate: d * 50 }}
+              transition={{ duration: 0.65, ease: 'easeOut' }}
+              style={{ position: 'absolute', color: '#f5c842', fontSize: '15px', lineHeight: 1 }}
+            >
+              ✦
+            </motion.span>
+          ))}
+        </span>
+      )}
       {/* Card is "picked up" while it turns — scales up mid-flip, settles back
           down. initial={false} stops the pickup from firing on mount. */}
       <motion.div

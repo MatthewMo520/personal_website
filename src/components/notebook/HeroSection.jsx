@@ -2,6 +2,7 @@ import { motion, useAnimation, useScroll, useTransform } from 'framer-motion'
 import { useEffect } from 'react'
 import { Atom, Rocket, Lightbulb, Star, ScatterPlot, BarChart, Cloud, Shuttlecock, Volleyball, Frisbee, Goggles, Coffee, Boba } from './DoodleElements'
 import PencilWriter from './PencilWriter'
+import Magnetic from './Magnetic'
 
 const container = {
   hidden: {},
@@ -128,7 +129,14 @@ function HeroSection() {
             <motion.span
               key={i}
               aria-hidden="true"
-              style={{ display: 'inline-block', whiteSpace: 'pre' }}
+              // padding + negative margin: enlarge the span's GPU-layer bounds so
+              // Caveat's overshooting strokes aren't clipped while the spring runs
+              style={{
+                display: 'inline-block',
+                whiteSpace: 'pre',
+                padding: '0.18em 0.08em',
+                margin: '-0.18em -0.08em',
+              }}
               initial={{ opacity: 0, y: 20, rotate: -8 }}
               animate={{ opacity: 1, y: 0, rotate: 0 }}
               transition={{ delay: 0.3 + i * 0.05, type: 'spring', stiffness: 340, damping: 20 }}
@@ -190,6 +198,7 @@ function HeroSection() {
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           {/* Primary */}
+          <Magnetic>
           <motion.button
             whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 var(--shadow)' }}
             whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 var(--shadow)' }}
@@ -204,8 +213,10 @@ function HeroSection() {
           >
             View Projects
           </motion.button>
+          </Magnetic>
 
           {/* Resume */}
+          <Magnetic>
           <motion.a
             whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 var(--shadow)' }}
             whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 var(--shadow)' }}
@@ -230,8 +241,10 @@ function HeroSection() {
           >
             Resume
           </motion.a>
+          </Magnetic>
 
           {/* GitHub */}
+          <Magnetic>
           <motion.a
             whileHover={{ x: -2, y: -2, boxShadow: '5px 6px 0 var(--shadow)' }}
             whileTap={{ x: 1, y: 1, boxShadow: '1px 2px 0 var(--shadow)' }}
@@ -259,6 +272,7 @@ function HeroSection() {
             </svg>
             GitHub
           </motion.a>
+          </Magnetic>
         </motion.div>
 
         {/* Scroll cue */}

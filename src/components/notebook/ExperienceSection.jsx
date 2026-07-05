@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Rocket, Star, Volleyball, Boba } from './DoodleElements'
 import PageMarker from './PageMarker'
+import SketchHeading from './SketchHeading'
 
 const experiences = [
   {
@@ -220,7 +221,6 @@ function ExperienceCard({ exp }) {
 
 function ExperienceSection() {
   const trackRef = useRef(null)
-  const [headingSwiped, setHeadingSwiped] = useState(false)
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ['start 0.8', 'end 0.6'],
@@ -248,24 +248,19 @@ function ExperienceSection() {
 
       <div className="max-w-3xl mx-auto px-6">
         {/* Section heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          onViewportEnter={() => setHeadingSwiped(true)}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <h2 className="font-caveat font-bold inline-block" style={{ fontSize: 'clamp(40px, 6vw, 60px)', color: 'var(--ink)' }}>
-            <span className={`highlight-underline${headingSwiped ? ' swiped' : ''}`}>Where I&apos;ve Worked</span>
-          </h2>
-          <p
+        <div className="text-center mb-14">
+          <SketchHeading text="Where I've Worked" />
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.35 }}
             className="mt-4 text-base md:text-lg max-w-xl mx-auto"
             style={{ color: 'var(--body)', fontFamily: "'Nunito', sans-serif" }}
           >
             Internships and roles building ML systems and data products
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
         {/* Timeline */}
         <div ref={trackRef} className="relative">

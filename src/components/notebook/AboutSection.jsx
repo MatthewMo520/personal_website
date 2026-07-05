@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Lightbulb, Star, Shuttlecock, Coffee } from './DoodleElements'
 import PageMarker from './PageMarker'
+import SketchHeading from './SketchHeading'
 
 const skillSets = [
   {
@@ -37,8 +37,6 @@ const skillSets = [
 const stickyRotations = [-1.5, 1, -0.5, 1.5]
 
 function AboutSection() {
-  const [headingSwiped, setHeadingSwiped] = useState(false)
-
   return (
     <section
       id="about"
@@ -61,21 +59,9 @@ function AboutSection() {
 
       <div className="max-w-5xl mx-auto px-6">
         {/* Section heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          onViewportEnter={() => setHeadingSwiped(true)}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-14"
-        >
-          <h2
-            className="font-caveat font-bold inline-block"
-            style={{ fontSize: 'clamp(40px, 6vw, 60px)', color: 'var(--ink)' }}
-          >
-            <span className={`highlight-underline${headingSwiped ? ' swiped' : ''}`}>About Me</span>
-          </h2>
-        </motion.div>
+        <div className="text-center mb-14">
+          <SketchHeading text="About Me" />
+        </div>
 
         {/* Two-column layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
