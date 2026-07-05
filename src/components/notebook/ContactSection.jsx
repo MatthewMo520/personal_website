@@ -87,7 +87,7 @@ function ContactSection() {
           {/* Divider */}
           <div className="flex items-center gap-3 my-8">
             <div className="flex-1 h-px" style={{ background: 'repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px)' }} />
-            <span className="font-caveat text-sm" style={{ color: '#6b7280' }}>or find me on</span>
+            <span className="font-caveat text-sm" style={{ color: 'var(--body)' }}>or find me on</span>
             <div className="flex-1 h-px" style={{ background: 'repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px)' }} />
           </div>
 
@@ -102,7 +102,7 @@ function ContactSection() {
               aria-label="LinkedIn"
               className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200"
               style={{
-                backgroundColor: '#ffffff',
+                backgroundColor: 'var(--card)',
                 border: '2px solid var(--line)',
                 boxShadow: '2px 3px 0 var(--line)',
                 color: '#4a90d9'
@@ -123,7 +123,7 @@ function ContactSection() {
               aria-label="GitHub"
               className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200"
               style={{
-                backgroundColor: '#ffffff',
+                backgroundColor: 'var(--card)',
                 border: '2px solid var(--line)',
                 boxShadow: '2px 3px 0 var(--line)',
                 color: 'var(--ink)'
@@ -141,7 +141,7 @@ function ContactSection() {
               aria-label="Email"
               className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200"
               style={{
-                backgroundColor: '#ffffff',
+                backgroundColor: 'var(--card)',
                 border: '2px solid var(--line)',
                 boxShadow: '2px 3px 0 var(--line)',
                 color: '#f0a86f'

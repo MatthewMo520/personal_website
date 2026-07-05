@@ -34,11 +34,11 @@ const techColors = {
 const rotations = [-1.5, 0, 1.5, -1, 1]
 
 const tapeVariants = [
-  { left: '28%', transform: 'translateX(-50%) rotate(-2deg)' },
-  { left: '52%', transform: 'translateX(-50%) rotate(0.5deg)' },
-  { left: '68%', transform: 'translateX(-50%) rotate(2.5deg)' },
-  { left: '38%', transform: 'translateX(-50%) rotate(-1.5deg)' },
-  { left: '60%', transform: 'translateX(-50%) rotate(1.5deg)' },
+  { left: '28%', rotate: -2 },
+  { left: '52%', rotate: 0.5 },
+  { left: '68%', rotate: 2.5 },
+  { left: '38%', rotate: -1.5 },
+  { left: '60%', rotate: 1.5 },
 ]
 
 const faceBase = {
@@ -77,7 +77,8 @@ function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.55, delay: index * 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
-      whileHover={{ y: -8, transition: { duration: 0.25 } }}
+      whileHover="hover"
+      variants={{ hover: { y: -8, transition: { duration: 0.25 } } }}
       onClick={() => setFlipped((f) => !f)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -99,7 +100,12 @@ function ProjectCard({ project, index }) {
       >
         {/* ---------- FRONT ---------- */}
         <div style={{ ...faceBase, paddingTop: '20px' }}>
-          <div className="tape-strip" style={tape} />
+          <motion.div
+            className="tape-strip"
+            style={{ left: tape.left, x: '-50%' }}
+            initial={{ rotate: tape.rotate, y: 0 }}
+            variants={{ hover: { y: -3, rotate: tape.rotate - 4 } }}
+          />
 
           {/* Polaroid photo */}
           <div style={{ padding: '14px 14px 4px' }}>
@@ -120,13 +126,17 @@ function ProjectCard({ project, index }) {
                     <span style={{ display: 'block', fontSize: '13px', fontWeight: 400, marginTop: '4px' }}>screenshot coming soon ✎</span>
                   </span>
                 ) : (
-                  <img
+                  <motion.img
                     src={project.image}
                     alt={project.title}
                     loading="lazy"
                     onError={() => setImgError(true)}
                     className="w-full h-40 object-cover"
                     style={{ display: 'block' }}
+                    initial={{ filter: 'grayscale(1) blur(6px)', opacity: 0.4 }}
+                    whileInView={{ filter: 'grayscale(0) blur(0px)', opacity: 1 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ duration: 0.9, ease: 'easeOut', delay: 0.2 }}
                   />
                 )}
               </div>

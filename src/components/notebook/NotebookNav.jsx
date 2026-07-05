@@ -77,10 +77,19 @@ function NotebookNav() {
                 style={{ color: isActive ? '#4a90d9' : 'var(--ink)' }}
               >
                 {label}
-                <span
-                  className="absolute left-0 group-hover:w-full transition-all duration-300"
-                  style={{ backgroundColor: '#f5c842', height: '3px', bottom: '-3px', width: isActive ? '100%' : '0' }}
-                />
+                {isActive ? (
+                  <motion.span
+                    layoutId="nav-underline"
+                    className="absolute left-0"
+                    style={{ backgroundColor: '#f5c842', height: '3px', bottom: '-3px', width: '100%', originY: '0px' }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                ) : (
+                  <span
+                    className="absolute left-0 w-0 group-hover:w-full transition-all duration-300"
+                    style={{ backgroundColor: '#f5c842', height: '3px', bottom: '-3px' }}
+                  />
+                )}
               </button>
             )
           })}

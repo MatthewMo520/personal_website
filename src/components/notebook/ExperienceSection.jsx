@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Rocket, Star, Volleyball, Boba } from './DoodleElements'
 import PageMarker from './PageMarker'
@@ -20,7 +20,7 @@ const experiences = [
     company: 'Scotiabank',
     role: 'Data Science Intern',
     location: 'Toronto, ON',
-    period: 'Jan 2026 — Present',
+    period: 'Jan 2026 — Apr 2026',
     color: '#4a90d9',
     bullets: [
       'Automated model performance monitoring (KPI tracking, confusion matrices, accuracy reporting), cutting manual Excel reporting from 2–3 hours to under 5 minutes.',
@@ -214,6 +214,7 @@ function ExperienceCard({ exp }) {
 
 function ExperienceSection() {
   const trackRef = useRef(null)
+  const [headingSwiped, setHeadingSwiped] = useState(false)
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ['start 0.8', 'end 0.6'],
@@ -247,12 +248,13 @@ function ExperienceSection() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
+          onViewportEnter={() => setHeadingSwiped(true)}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className="text-center mb-14"
         >
           <h2 className="font-caveat font-bold inline-block" style={{ fontSize: 'clamp(40px, 6vw, 60px)', color: 'var(--ink)' }}>
-            <span className="highlight-underline">Where I&apos;ve Worked</span>
+            <span className={`highlight-underline${headingSwiped ? ' swiped' : ''}`}>Where I&apos;ve Worked</span>
           </h2>
           <p
             className="mt-4 text-base md:text-lg max-w-xl mx-auto"

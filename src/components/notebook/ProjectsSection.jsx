@@ -14,7 +14,8 @@ const projects = [
     detailedDescription: "Engineered a personal finance platform with real bank linking via the Plaid API, mandatory TOTP 2FA, and token auto-refresh, plus a React dashboard with animated spending charts, deployed on Railway with Docker. Trained a Random Forest transaction classifier on 20,000+ labeled records using TF-IDF feature extraction and Isolation Forest anomaly detection; integrated the ML pipeline into a FastAPI + PostgreSQL backend with auto-inference on new bank syncs.",
     tech: ["React", "FastAPI", "PostgreSQL", "Plaid API", "scikit-learn", "Docker"],
     image: "/images/personal-finance.png",
-    link: "https://github.com/MatthewMo520",
+    link: "https://github.com/MatthewMo520/budgeting-and-finance-app",
+    liveLink: "https://frontend-production-fcda.up.railway.app/login",
     category: "Full-Stack / ML",
     impact: "Random Forest classifier on 20,000+ transactions",
     featured: true
@@ -137,6 +138,7 @@ const projects = [
 
 function ProjectsSection() {
   const [showAll, setShowAll] = useState(false)
+  const [headingSwiped, setHeadingSwiped] = useState(false)
   const displayedProjects = showAll ? projects : projects.slice(0, 3)
 
   return (
@@ -167,6 +169,7 @@ function ProjectsSection() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
+          onViewportEnter={() => setHeadingSwiped(true)}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           className="text-center mb-14"
@@ -175,7 +178,7 @@ function ProjectsSection() {
             className="font-caveat font-bold inline-block"
             style={{ fontSize: 'clamp(40px, 6vw, 60px)', color: 'var(--ink)' }}
           >
-            <span className="highlight-underline">Featured Projects</span>
+            <span className={`highlight-underline${headingSwiped ? ' swiped' : ''}`}>Featured Projects</span>
           </h2>
           <p
             className="mt-4 text-base md:text-lg max-w-xl mx-auto"

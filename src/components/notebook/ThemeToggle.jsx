@@ -22,9 +22,18 @@ function ThemeToggle() {
 
   const toggle = () => {
     const next = theme === 'chalk' ? 'paper' : 'chalk'
-    setTheme(next)
-    applyTheme(next)
-    localStorage.setItem('theme', next)
+    const applyChange = () => {
+      setTheme(next)
+      applyTheme(next)
+      localStorage.setItem('theme', next)
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (typeof document.startViewTransition === 'function' && !reducedMotion) {
+      document.startViewTransition(applyChange)
+    } else {
+      applyChange()
+    }
   }
 
   const isNight = theme === 'chalk'
